@@ -1,12 +1,658 @@
-  .logo {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-}
 
-.logo-img {
-    width: 200px;
-    height: 100px;
-    object-fit: contain;
-    display: block;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PANKAJ AIRLINES</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+
+    <a href="#home" class="logo" aria-label="VSR Group home">
+       <img src="logo.png" alt="Pankaj Airlines Logo" class="logo-img">
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+
+      <div class="nav-item">
+        <a href="#about">About <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="#about">Our Company</a>
+          <a href="#why-us">Why Choose Us</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+      </div>
+
+      <a href="#aircraft">Our Aircrafts</a>
+
+      <div class="nav-item">
+        <a href="#services">Services <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="#services">Private Charter</a>
+          <a href="#services">Aircraft Management</a>
+          <a href="#services">Corporate Travel</a>
+          <a href="#services">Luxury Travel</a>
+        </div>
+      </div>
+
+      <a href="#careers">Career</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#contact" class="btn btn-orange">
+        <i class="fa-regular fa-credit-card"></i> PAY NOW
+      </a>
+      <a href="#contact" class="btn btn-blue">ENQUIRE NOW</a>
+    </div>
+
+  </div>
+
+  <hr>
+<!-- Travel Secondary Navbar -->
+<nav class="travel-navbar">
+  <div class="travel-nav-container">
+
+   <a href="./pankaj-airlines-flight-enquiry.html" class="travel-nav-item active">
+    <i class="fa-solid fa-plane"></i>
+    <span>Flights</span>
+</a>
+    <a href="./pankaj-airlines-hotel-enquiry (1).html" class="travel-nav-item">
+      <i class="fa-solid fa-bed"></i>
+      <span>Hotels</span>
+    </a>
+
+    <a href="./pankaj-airlines-rail-enquiry.html" class="travel-nav-item">
+      <i class="fa-solid fa-train"></i>
+      <span>Rail</span>
+    </a>
+
+    <a href="#" class="travel-nav-item visa-item">
+      <span class="new-badge">New</span>
+      <i class="fa-solid fa-passport"></i>
+      <span>E-Visa</span>
+    </a>
+
+    <a href="#" class="travel-nav-item">
+      <i class="fa-solid fa-umbrella-beach"></i>
+      <span>Holidays</span>
+    </a>
+
+    <a href="#" class="travel-nav-item">
+      <i class="fa-solid fa-ship"></i>
+      <span>Cruise</span>
+    </a>
+
+    <a href="#" class="travel-nav-item">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Insurance</span>
+    </a>
+
+    <div class="travel-more">
+      <button class="travel-nav-item more-btn" id="moreBtn">
+        <span>More</span>
+        <i class="fa-solid fa-caret-down"></i>
+      </button>
+
+      <div class="more-dropdown" id="moreDropdown">
+        <a href="#">Bus Booking</a>
+        <a href="#">Car Rental</a>
+        <a href="#">Forex</a>
+        <a href="#">Travel Packages</a>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- <script src="travel-navbar.js"></script> -->
+
+</header>
+
+<main>
+
+  <!-- HERO SLIDER -->
+
+  <section class="hero" id="home" aria-label="Private aviation image slider">
+
+    <div class="hero-slide active">
+      <img
+        src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=2000&q=90"
+        alt="Private aircraft ready for takeoff"
+        fetchpriority="high">
+    </div>
+
+    <div class="hero-slide">
+      <img
+        src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=90"
+        alt="Aircraft flying above the clouds">
+    </div>
+
+    <div class="hero-slide">
+      <img
+        src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=2000&q=90"
+        alt="Private jet on the airport runway">
+    </div>
+
+    <div class="hero-slide">
+      <img
+        src="https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?auto=format&fit=crop&w=2000&q=90"
+        alt="Luxury aircraft and aviation experience">
+    </div>
+
+    <div class="hero-content" id="heroContent">
+      <p class="hero-eyebrow" id="heroEyebrow">The Ultimate Way To</p>
+      <h1 id="heroTitle">Travel In Style</h1>
+      <p class="hero-description" id="heroDescription">
+        Let's start your journey with us, your dream will come true.
+      </p>
+      <div class="hero-cta">
+        <a href="#aircraft" class="btn btn-orange">EXPLORE AIRCRAFT <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#contact" class="btn btn-outline">PLAN YOUR JOURNEY</a>
+      </div>
+    </div>
+
+    <button class="slider-arrow slider-prev" id="prevSlide" aria-label="Previous slide">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <button class="slider-arrow slider-next" id="nextSlide" aria-label="Next slide">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <div class="slider-bottom">
+      <div class="slide-counter">
+        <strong id="slideNumber">01</strong>
+        <span> / 04</span>
+      </div>
+
+      <div class="slider-dots" aria-label="Choose a slide">
+        <button class="active" data-slide="0" aria-label="Slide 1"></button>
+        <button data-slide="1" aria-label="Slide 2"></button>
+        <button data-slide="2" aria-label="Slide 3"></button>
+        <button data-slide="3" aria-label="Slide 4"></button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- QUICK INFO -->
+
+  <div class="quick-info reveal">
+    <div class="info-item">
+      <div class="info-icon"><i class="fa-solid fa-plane-departure"></i></div>
+      <div>
+        <h3>Private Charter</h3>
+        <p>Your journey, your schedule</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <div class="info-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div>
+        <h3>Safety First</h3>
+        <p>Professional aviation standards</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <div class="info-icon"><i class="fa-solid fa-headset"></i></div>
+      <div>
+        <h3>Personal Assistance</h3>
+        <p>Support for your travel needs</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+
+  <section class="section about" id="about">
+    <div class="container about-grid">
+
+      <div class="about-visual reveal">
+        <img
+          src="https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=1100&q=85"
+          alt="Private aviation at an airport"
+          loading="lazy">
+
+        <div class="experience-badge">
+          <strong>Pankaj Airlines</strong>
+          <span>YOUR JOURNEY, OUR PRIORITY</span>
+        </div>
+      </div>
+
+      <div class="about-content reveal">
+        <span class="kicker">Welcome To  Pankaj Airlines</span>
+        <h2>Redefining The Way You <span class="orange-text">Fly</span></h2>
+
+        <p>
+          Discover a more personal approach to aviation. From private
+          journeys to corporate travel, our goal is to make every journey
+          comfortable, convenient and tailored to your needs.
+        </p>
+
+        <p>
+          Experience thoughtful service, flexible travel planning and a
+          commitment to making your time in the air truly worthwhile.
+        </p>
+
+        <div class="feature-list">
+          <div><i class="fa-solid fa-circle-check"></i> Personalised Travel</div>
+          <div><i class="fa-solid fa-circle-check"></i> Flexible Scheduling</div>
+          <div><i class="fa-solid fa-circle-check"></i> Premium Comfort</div>
+          <div><i class="fa-solid fa-circle-check"></i> Dedicated Assistance</div>
+        </div>
+
+        <a href="#contact" class="btn btn-blue">
+          DISCOVER MORE <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AIRCRAFT -->
+
+  <section class="section" id="aircraft">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="kicker">Our Fleet</span>
+        <h2>Find Your Perfect <span class="orange-text">Aircraft</span></h2>
+        <p>
+          Explore aircraft options for business trips, personal journeys
+          and group travel. Tell us what you need and our team can help
+          you find a suitable option.
+        </p>
+      </div>
+
+      <div class="aircraft-grid">
+
+        <article class="aircraft-card reveal">
+          <div class="aircraft-image">
+            <img
+              src="https://images.unsplash.com/photo-1540962351504-03099e0a754b?auto=format&fit=crop&w=900&q=85"
+              alt="Private jet for executive travel"
+              loading="lazy">
+            <span class="aircraft-tag">Executive</span>
+          </div>
+          <div class="aircraft-body">
+            <h3>Light & Executive Jets</h3>
+            <div class="aircraft-meta">
+              <span><i class="fa-solid fa-users"></i> Small groups</span>
+              <span><i class="fa-solid fa-briefcase"></i> Business</span>
+            </div>
+            <p>A convenient choice for executive journeys and shorter routes.</p>
+            <a href="#contact" class="text-link">ENQUIRE NOW <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="aircraft-card reveal">
+          <div class="aircraft-image">
+            <img
+              src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?auto=format&fit=crop&w=900&q=85"
+              alt="Aircraft for premium private travel"
+              loading="lazy">
+            <span class="aircraft-tag">Premium</span>
+          </div>
+          <div class="aircraft-body">
+            <h3>Midsize & Super-Midsize</h3>
+            <div class="aircraft-meta">
+              <span><i class="fa-solid fa-users"></i> Group travel</span>
+              <span><i class="fa-solid fa-globe"></i> Longer routes</span>
+            </div>
+            <p>More space and flexibility for longer business or leisure trips.</p>
+            <a href="#contact" class="text-link">ENQUIRE NOW <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="aircraft-card reveal">
+          <div class="aircraft-image">
+            <img
+              src="https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?auto=format&fit=crop&w=900&q=85"
+              alt="Aircraft for luxury travel"
+              loading="lazy">
+            <span class="aircraft-tag">Luxury</span>
+          </div>
+          <div class="aircraft-body">
+            <h3>Long-Range Jets</h3>
+            <div class="aircraft-meta">
+              <span><i class="fa-solid fa-couch"></i> Premium comfort</span>
+              <span><i class="fa-solid fa-earth-americas"></i> Extended trips</span>
+            </div>
+            <p>Explore options for extended journeys and international travel.</p>
+            <a href="#contact" class="text-link">ENQUIRE NOW <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+
+  <section class="section services" id="services">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="kicker">What We Offer</span>
+        <h2>Our Aviation <span class="orange-text">Services</span></h2>
+        <p>
+          Flexible aviation solutions designed around your travel,
+          business and service requirements.
+        </p>
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-plane"></i></div>
+          <h3>Private Charter</h3>
+          <p>Discuss personalised charter options for your preferred destination and schedule.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-building"></i></div>
+          <h3>Corporate Travel</h3>
+          <p>Explore travel arrangements designed for executives, teams and business needs.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-plane-circle-check"></i></div>
+          <h3>Aircraft Management</h3>
+          <p>Enquire about aircraft management and related aviation support services.</p>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon"><i class="fa-solid fa-route"></i></div>
+          <h3>Travel Planning</h3>
+          <p>Get assistance with planning a suitable route and coordinating your journey.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+
+  <section class="section experience" id="careers">
+    <div class="container">
+      <div class="experience-banner reveal">
+        <div class="experience-copy">
+          <span class="kicker">Your Next Journey Starts Here</span>
+          <h2>Time Is Precious.<br>Make Every Journey Count.</h2>
+          <p>
+            Whether you're travelling for business or leisure, let us
+            help you explore an aviation solution suited to your needs.
+          </p>
+          <a href="#contact" class="btn btn-orange">
+            PLAN YOUR JOURNEY <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+
+  <section class="section" id="why-us">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span class="kicker">The VSR Difference</span>
+        <h2>Why Choose <span class="orange-text">Us?</span></h2>
+        <p>
+          A customer-focused approach to making your aviation experience
+          simpler, more personal and more convenient.
+        </p>
+      </div>
+
+      <div class="why-grid">
+
+        <article class="why-card reveal">
+          <i class="fa-solid fa-clock"></i>
+          <h3>Flexible Planning</h3>
+          <p>Discuss travel times and arrangements that work for your itinerary.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <i class="fa-solid fa-user-tie"></i>
+          <h3>Personal Service</h3>
+          <p>Get assistance tailored to your travel requirements and preferences.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <i class="fa-solid fa-gem"></i>
+          <h3>Premium Experience</h3>
+          <p>Explore travel options with comfort and convenience in mind.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <i class="fa-solid fa-comments"></i>
+          <h3>Clear Communication</h3>
+          <p>Receive information to help you plan your journey with confidence.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / ENQUIRY -->
+
+  <section class="section enquiry" id="contact">
+    <div class="container enquiry-grid">
+
+      <div class="enquiry-info reveal">
+        <span class="kicker">Get In Touch</span>
+        <h2>Let's Plan Your Next <span class="orange-text">Journey</span></h2>
+
+        <p>
+          Have a destination in mind? Share your travel requirements
+          and preferred dates. Our team can follow up to discuss
+          suitable options.
+        </p>
+
+        <div class="contact-row">
+          <i class="fa-solid fa-plane-departure"></i>
+          <div>
+            <span>Our Service</span>
+            <strong>Private & Corporate Aviation</strong>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <i class="fa-solid fa-envelope"></i>
+          <div>
+            <span>Email Us</span>
+            <strong>Contact details to be added</strong>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <i class="fa-solid fa-headset"></i>
+          <div>
+            <span>Enquiry Assistance</span>
+            <strong>Tell us how we can help</strong>
+          </div>
+        </div>
+      </div>
+
+      <form class="enquiry-form reveal" id="enquiryForm">
+        <h3>Send An Enquiry</h3>
+        <p>Fill in your details and travel requirements below.</p>
+
+        <div class="form-grid">
+
+          <div class="form-field">
+            <label for="fullName">Full Name *</label>
+            <input id="fullName" name="name" type="text" placeholder="Your full name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email Address *</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+91 XXXXX XXXXX">
+          </div>
+
+          <div class="form-field">
+            <label for="service">Service Required *</label>
+            <select id="service" name="service" required>
+              <option value="">Choose a service</option>
+              <option>Private Charter</option>
+              <option>Corporate Travel</option>
+              <option>Aircraft Management</option>
+              <option>Travel Planning</option>
+              <option>Other Enquiry</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="departure">Departure Location</label>
+            <input id="departure" name="departure" type="text" placeholder="From">
+          </div>
+
+          <div class="form-field">
+            <label for="destination">Destination</label>
+            <input id="destination" name="destination" type="text" placeholder="To">
+          </div>
+
+          <div class="form-field">
+            <label for="travelDate">Travel Date</label>
+            <input id="travelDate" name="travelDate" type="date">
+          </div>
+
+          <div class="form-field">
+            <label for="passengers">Passengers</label>
+            <select id="passengers" name="passengers">
+              <option value="">Select passengers</option>
+              <option>1–2</option>
+              <option>3–5</option>
+              <option>6–9</option>
+              <option>10+</option>
+            </select>
+          </div>
+
+          <div class="form-field full">
+            <label for="message">Additional Requirements</label>
+            <textarea id="message" name="message" placeholder="Tell us about your travel plans..."></textarea>
+          </div>
+
+        </div>
+
+        <button class="btn btn-orange form-submit" type="submit">
+          SUBMIT ENQUIRY <i class="fa-solid fa-paper-plane"></i>
+        </button>
+
+
+<a href="tel:+919876543210" class="contact-number">
+    <i class="fa-solid fa-phone"></i> +91 98765 43210
+</a>
+        <div class="form-message" id="formMessage" role="status">
+          Your enquiry details are ready. Connect this form to your email,
+          backend or CRM to send and store submissions.
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-about">
+        <a href="#home" class="logo footer-logo">
+         <img src="logo.png" alt="Pankaj Airlines Logo" class="logo-img">
+        </a>
+
+        <p>
+          A personalised approach to private aviation and corporate
+          travel. Let us help you explore your next journey.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#aircraft">Our Aircrafts</a>
+        <a href="#services">Our Services</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Our Services</h3>
+        <a href="#services">Private Charter</a>
+        <a href="#services">Corporate Travel</a>
+        <a href="#services">Aircraft Management</a>
+        <a href="#services">Travel Planning</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Get In Touch</h3>
+        <a href="#contact"><i class="fa-solid fa-envelope"></i> Email Enquiries</a>
+        <a href="#contact"><i class="fa-solid fa-phone"></i> Request A Call</a>
+        <a href="#contact"><i class="fa-solid fa-location-dot"></i> Contact Our Team</a>
+
+        <div class="social-links">
+          <a href="#contact" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#contact" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#contact" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> VSR Group. All rights reserved.</p>
+      <p>Travel In Style.</p>
+    </div>
+
+  </div>
+</footer>
+
+<a
+  class="whatsapp"
+  href="https://wa.me/"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="WhatsApp enquiry">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<button class="back-top" id="backTop" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+
+ <script src="script.js"></script>
+</body>
+</html>
