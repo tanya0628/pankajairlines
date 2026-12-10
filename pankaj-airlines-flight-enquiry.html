@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pankaj Airlines | Flight Enquiry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy: #092c67;
+      --blue: #0756b7;
+      --sky: #eaf6ff;
+      --red: #ed1c35;
+      --ink: #14243a;
+      --muted: #6b7b90;
+      --line: #dce6f0;
+      --white: #fff;
+      --shadow: 0 18px 45px rgba(10, 43, 91, .13)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", Arial, sans-serif;
+      color: var(--ink);
+      background: #f3f7fb
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    .topbar {
+      height: 76px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(5vw, 22px);
+      box-shadow: 0 2px 15px #092c6710;
+      position: relative;
+      z-index: 5
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy)
+    }
+
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #0879d9, #092c67);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 23px
+    }
+
+    .brand strong {
+      font-size: 21px;
+      letter-spacing: .3px
+    }
+
+    .brand small {
+      display: block;
+      color: #8292a8;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 2px
+    }
+
+    .top-contact {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #53657d;
+      font-size: 13px
+    }
+
+    .top-contact b {
+      color: var(--navy)
+    }
+
+    .nav {
+      background: #fff;
+      border-top: 1px solid #edf1f6;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 0 max(5vw, 22px);
+      overflow-x: auto;
+      white-space: nowrap
+    }
+
+    .nav a {
+      padding: 16px 20px;
+      text-decoration: none;
+      color: #35465e;
+      font-size: 14px;
+      font-weight: 600;
+      border-bottom: 3px solid transparent
+    }
+
+    .nav a.active,
+    .nav a:hover {
+      color: var(--red);
+      border-color: var(--red)
+    }
+
+    .hero {
+      min-height: 385px;
+      padding: 34px max(5vw, 22px);
+      background: linear-gradient(105deg, rgba(5, 43, 105, .94), rgba(7, 86, 183, .77)), url('https://images.unsplash.com/photo-150บิน?auto=format&fit=crop&w=1800&q=85');
+      background-image: linear-gradient(105deg, rgba(5, 43, 105, .94), rgba(7, 86, 183, .72)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=85');
+      background-size: cover;
+      background-position: center;
+      display: grid;
+      grid-template-columns: minmax(300px, .9fr) 1.1fr;
+      align-items: center;
+      gap: 45px;
+      color: #fff;
+      position: relative;
+      overflow: hidden
+    }
+
+   
+
+    .hero-copy {
+      position: relative;
+      z-index: 1
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff20;
+      border: 1px solid #ffffff55;
+      padding: 7px 12px;
+      border-radius: 30px;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(34px, 4.2vw, 55px);
+      line-height: 1.08;
+      margin: 17px 0 12px
+    }
+
+    .hero h1 span {
+      color: #ffcf57
+    }
+
+    .hero-copy p {
+      max-width: 470px;
+      color: #e2efff;
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 0
+    }
+
+    .hero-points {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 23px;
+      font-size: 12px;
+      color: #e9f4ff
+    }
+
+    .hero-points span:before {
+      content: "✓";
+      color: #ffd15d;
+      font-weight: 800;
+      margin-right: 7px
+    }
+
+    .quick-card {
+      position: relative;
+      z-index: 1;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 17px;
+      padding: 22px;
+      box-shadow: 0 20px 55px #001b4b55;
+      max-width: 570px;
+      width: 100%;
+      justify-self: end
+    }
+
+    .quick-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px
+    }
+
+    .quick-head h2 {
+      font-size: 19px;
+      margin: 0;
+      color: var(--navy)
+    }
+
+    .quick-head span {
+      font-size: 11px;
+      color: #188b70;
+      background: #e9f8f3;
+      padding: 6px 9px;
+      border-radius: 20px;
+      font-weight: 700
+    }
+
+    .trip-tabs {
+      display: flex;
+      background: #f0f4f8;
+      border-radius: 9px;
+      padding: 4px;
+      margin-bottom: 15px
+    }
+
+    .trip-tabs button {
+      border: 0;
+      background: transparent;
+      padding: 8px 12px;
+      border-radius: 7px;
+      flex: 1;
+      font-size: 12px;
+      color: #65758a;
+      cursor: pointer
+    }
+
+    .trip-tabs button.selected {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 3px 8px #0756b733
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px
+    }
+
+    .field label,
+    .form-field label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: .7px;
+      font-weight: 800;
+      color: #718197;
+      margin-bottom: 6px
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 10px;
+      color: #25374e;
+      background: #fff;
+      outline: none;
+      font-size: 13px
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: #398be0;
+      box-shadow: 0 0 0 3px #1680e51a
+    }
+
+    .quick-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 15px
+    }
+
+    .quick-actions small {
+      font-size: 11px;
+      color: #8190a2
+    }
+
+    .primary-btn {
+      border: 0;
+      border-radius: 8px;
+      background: var(--red);
+      color: #fff;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .primary-btn:hover {
+      background: #cf1029;
+      transform: translateY(-1px)
+    }
+
+    .trust-strip {
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      gap: clamp(20px, 7vw, 100px);
+      padding: 20px 5vw;
+      position: relative;
+      z-index: 2;
+      border-bottom: 1px solid #e5edf5
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #40536c
+    }
+
+    .trust-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #eaf4ff;
+      color: var(--blue);
+      font-size: 16px
+    }
+
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 42px 22px 58px
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin-bottom: 20px
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 24px
+    }
+
+    .section-heading p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #8a98a9
+    }
+
+    .destinations {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px
+    }
+
+    .destination {
+      background: #fff;
+      border: 1px solid #e0e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 13px #0c35630b;
+      cursor: pointer;
+      transition: .25s;
+      text-align: left;
+      padding: 0;
+      color: inherit
+    }
+
+    .destination:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: #a9ccef
+    }
+
+    .destination img {
+      width: 100%;
+      height: 135px;
+      display: block;
+      object-fit: cover;
+      background: #dceeff
+    }
+
+    .dest-info {
+      padding: 13px 14px 15px
+    }
+
+    .dest-info strong {
+      display: block;
+      font-size: 14px;
+      color: #173c70
+    }
+
+    .dest-info span {
+      display: block;
+      font-size: 11px;
+      color: var(--red);
+      margin-top: 5px
+    }
+
+    .dest-info em {
+      font-style: normal;
+      display: inline-block;
+      margin-top: 10px;
+      color: #53708e;
+      font-size: 10px;
+      font-weight: 700
+    }
+
+    .enquiry-section {
+      background: linear-gradient(135deg, #e8f4ff, #f8fbff);
+      padding: 50px 22px;
+      scroll-margin-top: 20px
+    }
+
+    .enquiry-wrap {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow)
+    }
+
+    .enquiry-aside {
+      background: linear-gradient(150deg, #092c67, #0873c9);
+      color: #fff;
+      padding: 35px 30px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .enquiry-aside:after {
+      content: "✈";
+      position: absolute;
+      right: 15px;
+      bottom: 4px;
+      font-size: 115px;
+      color: #ffffff12;
+      transform: rotate(-18deg)
+    }
+
+    .enquiry-aside h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 30px;
+      line-height: 1.15;
+      margin: 0 0 14px
+    }
+
+    .enquiry-aside p {
+      font-size: 13px;
+      color: #dcecff;
+      line-height: 1.7
+    }
+
+    .aside-note {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid #ffffff35;
+      font-size: 12px;
+      color: #e1efff;
+      line-height: 1.8
+    }
+
+    .enquiry-form {
+      padding: 30px
+    }
+
+    .form-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px
+    }
+
+    .form-top h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 21px
+    }
+
+    .form-top p {
+      margin: 5px 0 0;
+      color: #8492a5;
+      font-size: 12px
+    }
+
+    .selected-destination {
+      font-size: 11px;
+      color: #0873c9;
+      background: #eaf5ff;
+      border-radius: 20px;
+      padding: 7px 11px;
+      font-weight: 700
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .form-field.full {
+      grid-column: 1/-1
+    }
+
+    .form-field label {
+      font-size: 11px;
+      color: #53667f
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 12px;
+      outline: none;
+      font-size: 13px;
+      color: #26384f;
+      background: #fff
+    }
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 90px
+    }
+
+    .form-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 18px
+    }
+
+    .form-foot small {
+      color: #8795a7;
+      font-size: 10px;
+      line-height: 1.5
+    }
+
+    .submit-btn {
+      background: var(--red);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .submit-btn:hover {
+      background: #cc1029
+    }
+
+    .success {
+      display: none;
+      margin-top: 15px;
+      padding: 13px;
+      border-radius: 8px;
+      background: #eaf8f1;
+      color: #14744e;
+      font-size: 13px;
+      line-height: 1.5
+    }
+
+    .success.show {
+      display: block
+    }
+
+    .footer {
+      background: #08285c;
+      color: #d8e8fb;
+      padding: 25px 5vw;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      font-size: 12px
+    }
+
+    .footer strong {
+      color: #fff
+    }
+
+    @media(max-width:850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 25px
+      }
+
+      .quick-card {
+        justify-self: start;
+        max-width: 650px
+      }
+
+      .destinations {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .enquiry-wrap {
+        grid-template-columns: 1fr
+      }
+
+      .enquiry-aside {
+        padding: 25px
+      }
+
+      .enquiry-aside h2 {
+        font-size: 25px
+      }
+
+      .trust-strip {
+        flex-wrap: wrap;
+        justify-content: flex-start
+      }
+    }
+
+    @media(max-width:520px) {
+      .topbar {
+        height: 65px
+      }
+
+      .brand strong {
+        font-size: 17px
+      }
+
+      .top-contact {
+        font-size: 11px
+      }
+
+      .nav a {
+        padding: 14px 13px;
+        font-size: 12px
+      }
+
+      .hero {
+        padding-top: 28px;
+        padding-bottom: 55px
+      }
+
+      .quick-card {
+        padding: 16px
+      }
+
+      .quick-head {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .quick-grid {
+        gap: 9px
+      }
+
+      .field input,
+      .field select {
+        font-size: 12px;
+        padding: 10px 8px
+      }
+
+      .quick-actions {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .quick-actions .primary-btn {
+        width: 100%
+      }
+
+      .trust-strip {
+        gap: 13px;
+        padding: 16px 22px
+      }
+
+      .trust-item {
+        font-size: 10px
+      }
+
+      .section {
+        padding-top: 32px
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .destinations {
+        gap: 10px
+      }
+
+      .destination img {
+        height: 105px
+      }
+
+      .dest-info {
+        padding: 10px
+      }
+
+      .dest-info strong {
+        font-size: 12px
+      }
+
+      .enquiry-form {
+        padding: 21px 17px
+      }
+
+      .form-top {
+        align-items: flex-start;
+        flex-direction: column
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+
+      .form-field.full {
+        grid-column: auto
+      }
+
+      .form-foot {
+        align-items: stretch;
+        flex-direction: column
+      }
+
+      .submit-btn {
+        width: 100%
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container navbar">
+
+      <a href="#home" class="logo" aria-label="VSR Group home">
+        <img src="logo.png" alt="Pankaj Airlines Logo" class="logo-img">
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+
+        <div class="nav-item">
+          <a href="#about">About <i class="fa-solid fa-chevron-down"></i></a>
+          <div class="dropdown">
+            <a href="#about">Our Company</a>
+            <a href="#why-us">Why Choose Us</a>
+            <a href="#contact">Contact Us</a>
+          </div>
+        </div>
+
+        <a href="#aircraft">Our Aircrafts</a>
+
+        <div class="nav-item">
+          <a href="#services">Services <i class="fa-solid fa-chevron-down"></i></a>
+          <div class="dropdown">
+            <a href="#services">Private Charter</a>
+            <a href="#services">Aircraft Management</a>
+            <a href="#services">Corporate Travel</a>
+            <a href="#services">Luxury Travel</a>
+          </div>
+        </div>
+
+        <a href="#careers">Career</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-orange">
+          <i class="fa-regular fa-credit-card"></i> PAY NOW
+        </a>
+        <a href="#contact" class="btn btn-blue">ENQUIRE NOW</a>
+      </div>
+
+    </div>
+
+    <hr>
+    <!-- Travel Secondary Navbar -->
+    <nav class="travel-navbar">
+      <div class="travel-nav-container">
+
+        <a href="./pankaj-airlines-flight-enquiry.html" class="travel-nav-item active">
+          <i class="fa-solid fa-plane"></i>
+          <span>Flights</span>
+        </a>
+        <a href="./pankaj-airlines-hotel-enquiry (1).html" class="travel-nav-item">
+          <i class="fa-solid fa-bed"></i>
+          <span>Hotels</span>
+        </a>
+
+        <a href="./pankaj-airlines-rail-enquiry.html" class="travel-nav-item">
+          <i class="fa-solid fa-train"></i>
+          <span>Rail</span>
+        </a>
+
+        <a href="#" class="travel-nav-item visa-item">
+          <span class="new-badge">New</span>
+          <i class="fa-solid fa-passport"></i>
+          <span>E-Visa</span>
+        </a>
+
+        <a href="#" class="travel-nav-item">
+          <i class="fa-solid fa-umbrella-beach"></i>
+          <span>Holidays</span>
+        </a>
+
+        <a href="#" class="travel-nav-item">
+          <i class="fa-solid fa-ship"></i>
+          <span>Cruise</span>
+        </a>
+
+        <a href="#" class="travel-nav-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Insurance</span>
+        </a>
+
+        <div class="travel-more">
+          <button class="travel-nav-item more-btn" id="moreBtn">
+            <span>More</span>
+            <i class="fa-solid fa-caret-down"></i>
+          </button>
+
+          <div class="more-dropdown" id="moreDropdown">
+            <a href="#">Bus Booking</a>
+            <a href="#">Car Rental</a>
+            <a href="#">Forex</a>
+            <a href="#">Travel Packages</a>
+          </div>
+        </div>
+
+      </div>
+    </nav>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- <script src="travel-navbar.js"></script> -->
+
+  </header>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">✦ PERSONALIZED TRAVEL ASSISTANCE</span>
+      <h1>Your next journey<br>starts <span>with an enquiry.</span></h1>
+      <p>Tell us where you want to go. Our travel team will help you explore flight options, schedules and the right
+        fare for your journey.</p>
+      <div class="hero-points"><span>Personal assistance</span><span>Domestic & international</span><span>Quick
+          response</span></div>
+    </div>
+    <div class="quick-card">
+      <div class="quick-head">
+        <h2>Send a Flight Enquiry</h2><span>✦ No online booking required</span>
+      </div>
+      <div class="trip-tabs" id="tripTabs">
+        <button type="button" class="selected" data-trip="One way">One way</button>
+        <button type="button" data-trip="Round trip">Round trip</button>
+        <button type="button" data-trip="Multi-city">Multi-city</button>
+      </div>
+      <div class="quick-grid">
+        <div class="field"><label for="quickFrom">FROM</label><input id="quickFrom" placeholder="e.g. Delhi"></div>
+        <div class="field"><label for="quickTo">TO / DESTINATION</label><input id="quickTo" placeholder="e.g. Mumbai">
+        </div>
+        <div class="field"><label for="quickDate">TRAVEL DATE</label><input id="quickDate" type="date"></div>
+        <div class="field" id="returnField" style="display:none"><label for="quickReturn">RETURN DATE</label><input
+            id="quickReturn" type="date"></div>
+        <div class="field"><label for="quickPassengers">PASSENGERS</label><select id="quickPassengers">
+            <option>1 Passenger</option>
+            <option>2 Passengers</option>
+            <option>3 Passengers</option>
+            <option>4 Passengers</option>
+            <option>5+ Passengers</option>
+          </select></div>
+        <div class="field"><label for="quickClass">TRAVEL CLASS</label><select id="quickClass">
+            <option>Economy</option>
+            <option>Premium Economy</option>
+            <option>Business</option>
+            <option>First Class</option>
+          </select></div>
+      </div>
+      <div class="quick-actions"><small>Share your travel details and we’ll contact you.</small><button
+          class="primary-btn" id="openEnquiry" type="button">Continue to Enquiry →</button></div>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-item"><span class="trust-icon">✦</span><span>Personalized travel assistance</span></div>
+    <div class="trust-item"><span class="trust-icon">✓</span><span>Easy enquiry in a few steps</span></div>
+    <div class="trust-item"><span class="trust-icon">☎</span><span>Support from our travel team</span></div>
+  </div>
+
+  <main>
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <h2>Popular Flight Destinations</h2>
+          <p>Choose a destination to start your flight enquiry.</p>
+        </div>
+        <span class="hint">Select any card to enquire</span>
+      </div>
+      <div class="destinations" id="destinations">
+        <button class="destination" type="button" data-destination="Mumbai">
+          <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=700&q=80"
+            alt="Mumbai skyline"><span class="dest-info"><strong>Delhi to Mumbai</strong><span>Request latest
+              fare</span><em>MAKE AN ENQUIRY →</em></span>
+        </button>
+        <button class="destination" type="button" data-destination="Dubai">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=700&q=80"
+            alt="Dubai skyline"><span class="dest-info"><strong>Delhi to Dubai</strong><span>Request latest
+              fare</span><em>MAKE AN ENQUIRY →</em></span>
+        </button>
+        <button class="destination" type="button" data-destination="Kathmandu">
+          <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=700&q=80"
+            alt="Kathmandu temples"><span class="dest-info"><strong>Delhi to Kathmandu</strong><span>Request latest
+              fare</span><em>MAKE AN ENQUIRY →</em></span>
+        </button>
+        <button class="destination" type="button" data-destination="London">
+          <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=700&q=80"
+            alt="London Tower Bridge"><span class="dest-info"><strong>Delhi to London</strong><span>Request latest
+              fare</span><em>MAKE AN ENQUIRY →</em></span>
+        </button>
+        <button class="destination" type="button" data-destination="Kolkata">
+          <img src="https://images.unsplash.com/photo-1558431382-27e303142255?auto=format&fit=crop&w=700&q=80"
+            alt="Kolkata Howrah Bridge"><span class="dest-info"><strong>Delhi to Kolkata</strong><span>Request latest
+              fare</span><em>MAKE AN ENQUIRY →</em></span>
+        </button>
+        <button class="destination" type="button" data-destination="Guwahati">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80"
+            alt="Scenic mountains"><span class="dest-info"><strong>Delhi to Guwahati</strong><span>Request latest
+              fare</span><em>MAKE AN ENQUIRY →</em></span>
+        </button>
+        <button class="destination" type="button" data-destination="Pune">
+          <img src="https://images.unsplash.com/photo-1595658658481-d53d3f999875?auto=format&fit=crop&w=700&q=80"
+            alt="Pune city"><span class="dest-info"><strong>Delhi to Pune</strong><span>Request latest
+              fare</span><em>MAKE AN ENQUIRY →</em></span>
+        </button>
+        <button class="destination" type="button" data-destination="Goa">
+          <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=700&q=80"
+            alt="Goa beach"><span class="dest-info"><strong>Delhi to Goa</strong><span>Request latest
+              fare</span><em>MAKE AN ENQUIRY →</em></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="enquiry-section" id="flight-enquiry">
+      <div class="enquiry-wrap">
+        <aside class="enquiry-aside">
+          <span class="eyebrow">FLIGHT ENQUIRY</span>
+          <h2>Let’s plan your next trip.</h2>
+          <p>Share a few details and our team will get in touch with suitable flight options and fare information.</p>
+          <div class="aside-note">✈ Domestic & international routes<br>◷ Flexible travel requirements<br>♡ Friendly
+            booking assistance</div>
+        </aside>
+        <form class="enquiry-form" id="enquiryForm">
+          <div class="form-top">
+            <div>
+              <h3>Travel Enquiry Form</h3>
+              <p>Fields marked * are required.</p>
+            </div><span class="selected-destination" id="destinationTag">New enquiry</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-field"><label for="fullName">FULL NAME *</label><input id="fullName" name="fullName"
+                placeholder="Enter your name" required></div>
+            <div class="form-field"><label for="phone">MOBILE NUMBER *</label><input id="phone" name="phone" type="tel"
+                inputmode="tel" pattern="[0-9+\-\s()]{8,18}" placeholder="Enter mobile number" required></div>
+            <div class="form-field"><label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email"
+                placeholder="Enter email address"></div>
+            <div class="form-field"><label for="tripType">TRIP TYPE</label><select id="tripType" name="tripType">
+                <option>One way</option>
+                <option>Round trip</option>
+                <option>Multi-city</option>
+              </select></div>
+            <div class="form-field"><label for="departure">FROM CITY *</label><input id="departure" name="departure"
+                placeholder="Departure city" required></div>
+            <div class="form-field"><label for="destination">DESTINATION *</label><input id="destination"
+                name="destination" placeholder="Where do you want to go?" required></div>
+            <div class="form-field"><label for="travelDate">DEPARTURE DATE *</label><input id="travelDate"
+                name="travelDate" type="date" required></div>
+            <div class="form-field"><label for="returnDate">RETURN DATE</label><input id="returnDate" name="returnDate"
+                type="date"></div>
+            <div class="form-field"><label for="passengers">NUMBER OF PASSENGERS</label><select id="passengers"
+                name="passengers">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6+</option>
+              </select></div>
+            <div class="form-field"><label for="travelClass">PREFERRED CLASS</label><select id="travelClass"
+                name="travelClass">
+                <option>Economy</option>
+                <option>Premium Economy</option>
+                <option>Business</option>
+                <option>First Class</option>
+                <option>No preference</option>
+              </select></div>
+            <div class="form-field full"><label for="message">ADDITIONAL REQUIREMENTS</label><textarea id="message"
+                name="message" placeholder="Any preferred airline, timing or other travel requirements?"></textarea>
+            </div>
+          </div>
+          <div class="form-foot"><small>Your details will be used only to respond to this travel enquiry.<br>This form
+              sends an enquiry, not an online flight booking.</small><button class="submit-btn" type="submit">Submit
+              Enquiry →</button></div>
+          <div class="success" id="successMessage" role="status">Thank you! Your enquiry details have been captured in
+            this demo. Connect this form to your email, WhatsApp or backend to receive real customer enquiries.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><strong>PANKAJ AIRLINES</strong><span>Travel assistance for journeys that matter.</span><span>©
+      <span id="year"></span> Pankaj Airlines. All rights reserved.</span></footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let selectedTrip = "One way";
+
+    document.querySelectorAll("#tripTabs button").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("#tripTabs button").forEach(item => item.classList.remove("selected"));
+        button.classList.add("selected");
+        selectedTrip = button.dataset.trip;
+        $("tripType").value = selectedTrip;
+        $("returnField").style.display = selectedTrip === "Round trip" ? "block" : "none";
+      });
+    });
+
+    function setMinDates() {
+      const today = new Date();
+      const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split("T")[0];
+      ["quickDate", "quickReturn", "travelDate", "returnDate"].forEach(id => $(id).min = localDate);
+    }
+    setMinDates();
+
+    function openEnquiry(destination = "") {
+      const from = $("quickFrom").value.trim() || "Delhi";
+      const to = destination || $("quickTo").value.trim();
+      $("departure").value = from;
+      $("destination").value = to;
+      $("travelDate").value = $("quickDate").value;
+      $("returnDate").value = $("quickReturn").value;
+      $("tripType").value = selectedTrip;
+      $("passengers").value = $("quickPassengers").value.startsWith("5") ? "5" : $("quickPassengers").value.charAt(0);
+      $("travelClass").value = $("quickClass").value;
+      $("destinationTag").textContent = to ? "Destination: " + to : "New enquiry";
+      $("successMessage").classList.remove("show");
+      $("flight-enquiry").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => $("fullName").focus({ preventScroll: true }), 550);
+    }
+
+    $("openEnquiry").addEventListener("click", () => openEnquiry());
+    document.querySelectorAll(".destination").forEach(card => {
+      card.addEventListener("click", () => {
+        $("quickTo").value = card.dataset.destination;
+        openEnquiry(card.dataset.destination);
+      });
+    });
+
+    $("quickDate").addEventListener("change", () => $("travelDate").value = $("quickDate").value);
+    $("quickReturn").addEventListener("change", () => $("returnDate").value = $("quickReturn").value);
+
+  
+$("enquiryForm").addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const form = $("enquiryForm");
+
+    if (!form.reportValidity()) return;
+
+    // Collect all form details
+    const data = Object.fromEntries(
+        new FormData(form).entries()
+    );
+
+    // Your WhatsApp number
+    const whatsappNumber = "918929405528";
+
+    // Prepare WhatsApp message
+    const message = `
+✈️ NEW FLIGHT ENQUIRY
+━━━━━━━━━━━━━━━━
+
+👤 CUSTOMER DETAILS
+
+Name: ${data.fullName || ""}
+Mobile: ${data.phone || ""}
+Email: ${data.email || ""}
+
+✈️ FLIGHT DETAILS
+
+Trip Type: ${data.tripType || ""}
+From: ${data.departure || ""}
+To: ${data.destination || ""}
+
+Departure Date: ${data.travelDate || ""}
+Return Date: ${data.returnDate || ""}
+
+Passengers: ${data.passengers || ""}
+Travel Class: ${data.travelClass || ""}
+
+━━━━━━━━━━━━━━━━
+Thank you for choosing Pankaj Airlines!
+Please contact me regarding this enquiry.
+    `;
+
+    // Show success message
+    $("successMessage").innerHTML = `
+        <strong>Thank you, ${escapeHtml(data.fullName)}!</strong>
+        Your enquiry is ready. Please send the WhatsApp message to complete your request.
+    `;
+
+    $("successMessage").classList.add("show");
+
+    // Open WhatsApp
+    const whatsappURL =
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, "_blank");
+
+});
+
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char]));
+    }
+    $("year").textContent = new Date().getFullYear();
+
+
+    // quick card msg 
+  </script>
+  
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>
