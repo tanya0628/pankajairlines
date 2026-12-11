@@ -203,42 +203,181 @@
 </main>
 <footer class="footer"><strong>PANKAJ AIRLINES</strong><span>Thoughtful stays. Better journeys.</span><span>© <span id="year"></span> Pankaj Airlines. All rights reserved.</span></footer>
 <script>
+
 const byId = id => document.getElementById(id);
+
+// WhatsApp number
+const whatsappNumber = "918929405528";
+
+// Current date
 const today = new Date();
-const todayStr = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-["checkIn","checkOut","contactCheckIn","contactCheckOut"].forEach(id=>byId(id).min=todayStr);
-function copyQuickToFull(){
-  byId("contactCity").value=byId("quickDestination").value;
-  byId("contactCheckIn").value=byId("checkIn").value;
-  byId("contactCheckOut").value=byId("checkOut").value;
-  byId("contactGuests").value=byId("guests").value;
-  byId("contactRooms").value=byId("rooms").value;
+const todayStr = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().slice(0, 10);
+
+// Minimum dates
+["checkIn", "checkOut", "contactCheckIn", "contactCheckOut"]
+.forEach(id => byId(id).min = todayStr);
+
+
+// Copy quick form details to full enquiry form
+function copyQuickToFull() {
+
+    byId("contactCity").value = byId("quickDestination").value;
+
+    byId("contactCheckIn").value = byId("checkIn").value;
+
+    byId("contactCheckOut").value = byId("checkOut").value;
+
+    byId("contactGuests").value = byId("guests").value;
+
+    byId("contactRooms").value = byId("rooms").value;
 }
-byId("hotelQuickForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  if(!e.currentTarget.reportValidity())return;
-  copyQuickToFull();
-  byId("hotel-enquiry").scrollIntoView({behavior:"smooth"});
-  setTimeout(()=>byId("name").focus({preventScroll:true}),450);
+
+
+// Quick form submit
+byId("hotelQuickForm").addEventListener("submit", e => {
+
+    e.preventDefault();
+
+    if (!e.currentTarget.reportValidity()) return;
+
+    // Check checkout date
+    if (byId("checkOut").value <= byId("checkIn").value) {
+        alert("Check-out date must be after check-in date.");
+        return;
+    }
+
+    copyQuickToFull();
+
+    byId("hotel-enquiry").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    setTimeout(() => {
+        byId("name").focus({ preventScroll: true });
+    }, 450);
+
 });
-document.querySelectorAll(".destination").forEach(card=>card.addEventListener("click",()=>{
-  byId("quickDestination").value=card.dataset.city;
-  copyQuickToFull();
-  byId("hotel-enquiry").scrollIntoView({behavior:"smooth"});
-  setTimeout(()=>byId("name").focus({preventScroll:true}),450);
-}));
-byId("checkIn").addEventListener("change",()=>{byId("checkOut").min=byId("checkIn").value;byId("contactCheckIn").value=byId("checkIn").value;});
-byId("checkOut").addEventListener("change",()=>byId("contactCheckOut").value=byId("checkOut").value);
-byId("hotelEnquiryForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  if(!e.currentTarget.reportValidity())return;
-  const formData=Object.fromEntries(new FormData(e.currentTarget).entries());
-  const safeName=String(formData.name).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  byId("success").innerHTML=`Thank you, <strong>${safeName}</strong>! Your hotel enquiry details have been captured in this demo. Connect this form to your email, WhatsApp or backend to receive real enquiries.`;
-  byId("success").classList.add("show");
-  byId("success").scrollIntoView({behavior:"smooth",block:"nearest"});
+
+
+// Destination card click
+document.querySelectorAll(".destination").forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        byId("quickDestination").value = card.dataset.city;
+
+        copyQuickToFull();
+
+        byId("hotel-enquiry").scrollIntoView({
+            behavior: "smooth"
+        });
+
+        setTimeout(() => {
+            byId("name").focus({ preventScroll: true });
+        }, 450);
+
+    });
+
 });
-byId("year").textContent=new Date().getFullYear();
+
+
+// Date synchronization
+byId("checkIn").addEventListener("change", () => {
+
+    const checkIn = byId("checkIn").value;
+
+    byId("checkOut").min = checkIn;
+    byId("contactCheckIn").value = checkIn;
+
+});
+
+byId("checkOut").addEventListener("change", () => {
+
+    byId("contactCheckOut").value = byId("checkOut").value;
+
+});
+
+
+// FINAL HOTEL ENQUIRY + WHATSAPP
+byId("hotelEnquiryForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const form = this;
+
+    if (!form.reportValidity()) return;
+
+    const data = Object.fromEntries(
+        new FormData(form).entries()
+    );
+
+    // Validate checkout date
+    if (data.checkOut <= data.checkIn) {
+        alert("Check-out date must be after check-in date.");
+        return;
+    }
+
+    // Prepare WhatsApp message
+    const message = `
+🏨 NEW HOTEL ENQUIRY
+━━━━━━━━━━━━━━━━━━
+
+👤 CUSTOMER DETAILS
+
+Name: ${data.name}
+Mobile: ${data.phone}
+Email: ${data.email || "Not Provided"}
+
+🏨 HOTEL DETAILS
+
+Destination: ${data.destination}
+
+Check-in: ${data.checkIn}
+Check-out: ${data.checkOut}
+
+Guests: ${data.guests}
+Rooms: ${data.rooms}
+
+Hotel Preference: ${byId("hotelType").value}
+Budget Per Night: ${byId("budget").value}
+
+📝 SPECIAL REQUIREMENTS
+
+${data.requirements || "No special requirements"}
+
+━━━━━━━━━━━━━━━━━━
+
+Thank you for choosing Pankaj Airlines!
+Please contact me regarding this enquiry.
+    `;
+
+    // Open WhatsApp
+    const whatsappURL =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+    // Success message
+    byId("success").textContent =
+        "Thank you, " + data.name +
+        "! Your enquiry is ready. Please send the WhatsApp message.";
+
+    byId("success").classList.add("show");
+
+    byId("success").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+});
+
+
+// Footer year
+byId("year").textContent = new Date().getFullYear();
+
 </script>
 <script src="script.js" defer></script>
 </body>
