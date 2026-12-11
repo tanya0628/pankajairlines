@@ -216,15 +216,96 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 </main>
 <footer class="footer"><strong>PANKAJ AIRLINES</strong><span>Better journeys begin with better assistance.</span><span>© <span id="year"></span> Pankaj Airlines. All rights reserved.</span></footer>
 <script>
-const el=id=>document.getElementById(id);
-const today=new Date(),todayString=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
-["journeyDate","returnJourneyDate","formJourneyDate","formReturnDate"].forEach(id=>el(id).min=todayString);
-let tripType="One way";
-document.querySelectorAll("#tripTabs button").forEach(button=>button.addEventListener("click",()=>{
-  document.querySelectorAll("#tripTabs button").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");tripType=button.dataset.trip;el("formTripType").value=tripType;
-  el("returnDateWrap").style.display=tripType==="Round trip"?"block":"none";
-}));
+const el = id => document.getElementById(id);
+el("railEnquiryForm").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+
+    if (!form.reportValidity()) return;
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    // WhatsApp number
+    const whatsappNumber = "918929405528";
+
+    // Validate return date
+    if (data.tripType === "Round trip") {
+        if (!data.returnDate) {
+            alert("Please select your return date.");
+            el("formReturnDate").focus();
+            return;
+        }
+
+        if (data.returnDate < data.journeyDate) {
+            alert("Return date cannot be earlier than journey date.");
+            el("formReturnDate").focus();
+            return;
+        }
+    }
+
+    // WhatsApp message
+    const message = `
+🚆 NEW RAIL ENQUIRY
+━━━━━━━━━━━━━━━━━━
+
+👤 CUSTOMER DETAILS
+
+Name: ${data.fullName}
+Mobile: ${data.mobile}
+Email: ${data.email || "Not provided"}
+
+🚆 JOURNEY DETAILS
+
+Trip Type: ${data.tripType}
+From: ${data.from}
+To: ${data.to}
+
+Journey Date: ${data.journeyDate}
+Return Date: ${data.returnDate || "Not applicable"}
+
+Passengers: ${data.passengers}
+Travel Class: ${data.travelClass}
+
+Preferred Train: ${data.trainName || "No preference"}
+
+📝 ADDITIONAL REQUIREMENTS
+
+${data.notes || "No additional requirements"}
+
+━━━━━━━━━━━━━━━━━━
+Thank you for choosing Pankaj Airlines!
+
+Please contact me regarding this rail enquiry.
+    `;
+
+    // WhatsApp URL
+    const whatsappURL =
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    // Success message
+    const safeName = String(data.fullName).replace(
+        /[&<>"']/g,
+        c => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[c])
+    );
+
+    el("successMessage").innerHTML = `
+        Thank you, <strong>${safeName}</strong>!
+        Your rail enquiry is ready. Please send the WhatsApp message to complete your request.
+    `;
+
+    el("successMessage").classList.add("show");
+
+    // Open WhatsApp
+    window.open(whatsappURL, "_blank");
+});
+
 function copyQuickDetails(){
   el("formFrom").value=el("fromStation").value;
   el("formTo").value=el("toStation").value;
@@ -247,14 +328,50 @@ document.querySelectorAll(".route-card").forEach(card=>card.addEventListener("cl
 }));
 el("journeyDate").addEventListener("change",()=>{el("returnJourneyDate").min=el("journeyDate").value;el("formJourneyDate").value=el("journeyDate").value;});
 el("returnJourneyDate").addEventListener("change",()=>el("formReturnDate").value=el("returnJourneyDate").value);
-el("railEnquiryForm").addEventListener("submit",e=>{
-  e.preventDefault();if(!e.currentTarget.reportValidity())return;
-  const data=Object.fromEntries(new FormData(e.currentTarget).entries());
-  const safeName=String(data.fullName).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  el("successMessage").innerHTML=`Thank you, <strong>${safeName}</strong>! Your rail enquiry from <strong>${data.from}</strong> to <strong>${data.to}</strong> has been captured in this demo. Connect this form to your email, WhatsApp or backend to receive real enquiries.`;
-  el("successMessage").classList.add("show");el("successMessage").scrollIntoView({behavior:"smooth",block:"nearest"});
+
+el("formJourneyDate").addEventListener("change", () => {
+    el("formReturnDate").min = el("formJourneyDate").value;
+
+    if (
+        el("formReturnDate").value &&
+        el("formReturnDate").value < el("formJourneyDate").value
+    ) {
+        el("formReturnDate").value = "";
+    }
+});
+
+el("formReturnDate").addEventListener("change", () => {
+    el("returnJourneyDate").value = el("formReturnDate").value;
+});
+
+el("journeyDate").addEventListener("change", () => {
+    el("returnJourneyDate").min = el("journeyDate").value;
+});
+
+let tripType = "One way";
+
+document.querySelectorAll("#tripTabs button").forEach(button => {
+    button.addEventListener("click", () => {
+        tripType = button.dataset.trip;
+
+        document.querySelectorAll("#tripTabs button").forEach(btn => {
+            btn.classList.toggle("active", btn === button);
+        });
+
+        el("returnDateWrap").style.display =
+            tripType === "Round trip" ? "block" : "none";
+
+        el("returnJourneyDate").required = tripType === "Round trip";
+
+        el("formTripType").value = tripType;
+    });
+});
+el("successMessage").scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
 });
 el("year").textContent=new Date().getFullYear();
+
 </script>
 <script src="script.js" defer></script>
 </body>
