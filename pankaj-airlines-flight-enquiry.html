@@ -130,7 +130,7 @@
     }
 
     .hero {
-      min-height: 385px;
+     height: auto;
       padding: 34px max(5vw, 22px);
       background: linear-gradient(105deg, rgba(5, 43, 105, .94), rgba(7, 86, 183, .77)), url('https://images.unsplash.com/photo-150บิน?auto=format&fit=crop&w=1800&q=85');
       background-image: linear-gradient(105deg, rgba(5, 43, 105, .94), rgba(7, 86, 183, .72)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=85');
@@ -142,7 +142,7 @@
       gap: 45px;
       color: #fff;
       position: relative;
-      overflow: hidden
+      overflow: visible;
     }
 
    
@@ -633,12 +633,14 @@
     @media(max-width:850px) {
       .hero {
         grid-template-columns: 1fr;
-        gap: 25px
+        gap: 25px;
+        height: auto;
       }
 
       .quick-card {
         justify-self: start;
-        max-width: 650px
+        max-width: 650px;
+        z-index: 10000;
       }
 
       .destinations {
@@ -773,7 +775,72 @@
       .submit-btn {
         width: 100%
       }
+
+/* FIX: Mobile Flight Enquiry Quick Card */
+
+@media (max-width: 850px) {
+    .hero {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 25px;
+        padding-bottom: 35px;
     }
+
+    .hero-copy {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .quick-card {
+        width: 100%;
+        max-width: 100%;
+        height: auto !important;
+        min-height: 0;
+        max-height: none !important;
+        overflow: visible !important;
+        justify-self: stretch;
+        align-self: start;
+        margin: 0;
+    }
+
+    .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .trust-strip {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+@media (max-width: 520px) {
+    .hero {
+        padding: 28px 18px 35px;
+    }
+
+    .quick-card {
+        padding: 16px;
+    }
+
+    .quick-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .field {
+        min-width: 0;
+    }
+}
+
+    }
+
   </style>
 </head>
 
@@ -792,7 +859,7 @@
     <nav class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
 
-     <div class="nav-item">
+      <div class="nav-item">
         <a href="index.html">About <i class="fa-solid fa-chevron-down"></i></a>
         <div class="dropdown">
           <a href="#about">Our Company</a>
@@ -801,10 +868,10 @@
         </div>
       </div>
 
-      <a href="index.html">Our Aircrafts</a>
+      <a href="#aircraft">Our Aircrafts</a>
 
       <div class="nav-item">
-        <a href="index.html">Services <i class="fa-solid fa-chevron-down"></i></a>
+        <a href="#services">Services <i class="fa-solid fa-chevron-down"></i></a>
         <div class="dropdown">
           <a href="#services">Private Charter</a>
           <a href="#services">Aircraft Management</a>
@@ -813,17 +880,18 @@
         </div>
       </div>
 
-      <a href="index.html">Career</a>
+      <a href="#careers">Career</a>
     </nav>
 
     <div class="nav-actions">
       <a href="#contact" class="btn btn-orange">
         <i class="fa-regular fa-credit-card"></i> PAY NOW
       </a>
-      <a href="index.html" class="btn btn-blue">ENQUIRE NOW</a>
+      <a href="#contact" class="btn btn-blue">ENQUIRE NOW</a>
     </div>
 
   </div>
+
   <hr>
 <!-- Travel Secondary Navbar -->
 <nav class="travel-navbar">
@@ -932,11 +1000,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     </div>
   </section>
 
-  <div class="trust-strip">
-    <div class="trust-item"><span class="trust-icon">✦</span><span>Personalized travel assistance</span></div>
-    <div class="trust-item"><span class="trust-icon">✓</span><span>Easy enquiry in a few steps</span></div>
-    <div class="trust-item"><span class="trust-icon">☎</span><span>Support from our travel team</span></div>
-  </div>
+ 
 
   <main>
     <section class="section">
