@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pankaj Airlines | Cruise Inquiry</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--navy:#073b82;--blue:#1268cf;--sky:#eaf4ff;--red:#f12635;--ink:#17385f;--muted:#687f9d;--line:#cbdcf0}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#eaf3fc}
+.hero{height: auto; padding:34px 5vw 28px;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(4,37,82,.50),rgba(4,49,102,.18)),url("https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=2200&q=90") center/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,34,74,.08),rgba(3,34,74,.22));pointer-events:none}
+.wrap{max-width:1450px;margin:auto;position:relative;z-index:1}
+.form-card{width:min(100%,1040px);background:rgba(245,250,255,.88);backdrop-filter:blur(13px);border:1px solid rgba(255,255,255,.8);border-radius:20px;padding:22px 24px 18px;box-shadow:0 18px 55px rgba(0,24,60,.25)}
+.form-heading{display:flex;align-items:center;gap:13px;margin:0 0 13px;color:var(--navy);font-size:15px;font-weight:800}
+.ship-icon{width:46px;height:38px;display:grid;place-items:center;color:var(--navy)}
+.ship-icon svg{width:43px;height:38px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.field{min-width:0;min-height:79px;background:rgba(255,255,255,.84);border:1px solid rgba(255,255,255,.95);border-radius:14px;padding:9px 12px;display:flex;align-items:center;gap:12px}
+.field.full{grid-column:1/-1;min-height:94px}
+.field.note{min-height:102px;align-items:flex-start}
+.field-icon{flex:0 0 40px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:white}
+.field-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.control{min-width:0;flex:1}
+label{display:block;font-size:14px;font-weight:750;color:var(--navy);margin:0 0 6px}
+label small{font-weight:500;color:var(--muted)}
+.required{color:var(--red)}
+input,select,textarea{width:100%;border:1px solid #c6d8ee;background:#fff;border-radius:11px;padding:0 12px;height:44px;color:#243e5f;font:inherit;font-size:14px;outline:none;transition:.2s}
+input::placeholder,textarea::placeholder{color:#8194ae}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,104,207,.12)}
+textarea{height:66px;padding:11px 12px;resize:vertical;min-height:58px}
+select{appearance:auto}
+.form-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:10px}
+.secure{display:flex;align-items:center;gap:10px;color:#24568d;font-size:13px}
+.shield{width:34px;height:36px;background:var(--navy);color:white;display:grid;place-items:center;clip-path:polygon(50% 0,94% 18%,88% 70%,50% 100%,12% 70%,6% 18%);font-size:18px}
+.submit{border:0;border-radius:12px;padding:13px 25px;background:linear-gradient(135deg,#176fd4,#08458f);color:white;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(8,69,143,.23);transition:.2s}
+.submit:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.submit span{font-size:23px;vertical-align:-1px;margin-left:10px}
+.error{display:none;margin-top:10px;padding:9px 12px;border-radius:8px;background:#fff0f0;color:#b4232c;font-size:12px}
+.brand-area{margin-top:30px;width:min(100%,1450px);overflow:hidden}
+.brand-title{font-size:17px;color:#fff;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.45);margin:0 0 12px}
+.brand-window{overflow:hidden;position:relative}
+.brand-track{display:flex;gap:15px;width:max-content;animation:scroll 36s linear infinite}
+.brand-window:hover .brand-track{animation-play-state:paused}
+.brand{width:164px;height:76px;flex:0 0 164px;border-radius:13px;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:center;padding:12px;box-shadow:0 8px 20px rgba(0,25,60,.18);border:1px solid rgba(255,255,255,.8);text-align:center;color:#123d72;font-family:Georgia,serif;font-weight:800;font-size:17px;letter-spacing:.03em}
+.brand:nth-child(3n){color:#a12653}.brand:nth-child(4n){color:#1373a9}.brand small{display:block;font-family:Arial,sans-serif;font-size:8px;letter-spacing:.12em;margin-top:3px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.whatsapp{position:fixed;right:23px;bottom:22px;z-index:5;width:58px;height:58px;border-radius:50%;background:#20c76a;color:#fff;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.2s}
+.whatsapp:hover{transform:scale(1.08)}.whatsapp svg{width:29px;height:29px;fill:currentColor}
+@media(max-width:850px){.hero{padding:25px 4vw}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.field.full{grid-column:1/-1}.brand{width:145px;flex-basis:145px}}
+@media(max-width:560px){.hero{padding:18px 12px 28px}.form-card{padding:17px 13px;border-radius:16px}.fields{grid-template-columns:1fr;gap:8px}.field,.field.full,.field.note{grid-column:auto;min-height:75px}.field.full{min-height:82px}.field.note{min-height:100px}.form-bottom{align-items:stretch;flex-direction:column}.submit{width:100%}.brand-area{margin-top:23px}.brand-title{font-size:15px}.brand{height:66px;width:132px;flex-basis:132px;font-size:14px}.secure{font-size:12px}}
+
+
+
+</style>
+</head>
+<body>
+<header>
+  <div class="container navbar">
+
+    <a href="#home" class="logo" aria-label="VSR Group home">
+       <img src="logo.png" alt="Pankaj Airlines Logo" class="logo-img">
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+
+      <div class="nav-item">
+        <a href="#about">About <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="#about">Our Company</a>
+          <a href="#why-us">Why Choose Us</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+      </div>
+
+      <a href="#aircraft">Our Aircrafts</a>
+
+      <div class="nav-item">
+        <a href="#services">Services <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="#services">Private Charter</a>
+          <a href="#services">Aircraft Management</a>
+          <a href="#services">Corporate Travel</a>
+          <a href="#services">Luxury Travel</a>
+        </div>
+      </div>
+
+      <a href="#careers">Career</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#contact" class="btn btn-orange">
+        <i class="fa-regular fa-credit-card"></i> PAY NOW
+      </a>
+      <a href="#contact" class="btn btn-blue">ENQUIRE NOW</a>
+    </div>
+
+  </div>
+
+  <hr>
+<!-- Travel Secondary Navbar -->
+<nav class="travel-navbar">
+  <div class="travel-nav-container">
+
+   <a href="./pankaj-airlines-flight-enquiry.html" class="travel-nav-item active">
+    <i class="fa-solid fa-plane"></i>
+    <span>Flights</span>
+</a>
+    <a href="./pankaj-airlines-hotel-enquiry (1).html" class="travel-nav-item">
+      <i class="fa-solid fa-bed"></i>
+      <span>Hotels</span>
+    </a>
+
+    <a href="./pankaj-airlines-rail-enquiry.html" class="travel-nav-item">
+      <i class="fa-solid fa-train"></i>
+      <span>Rail</span>
+    </a>
+
+    <a href="./visa_landing_page.html" class="travel-nav-item visa-item">
+      <span class="new-badge">New</span>
+      <i class="fa-solid fa-passport"></i>
+      <span>E-Visa</span>
+    </a>
+
+    <a href="./holiday_travel_landing_page.html" class="travel-nav-item">
+      <i class="fa-solid fa-umbrella-beach"></i>
+      <span>Holidays</span>
+    </a>
+
+    <a href="./cruise.html" class="travel-nav-item">
+      <i class="fa-solid fa-ship"></i>
+      <span>Cruise</span>
+    </a>
+
+    <a href="./general_enquiry_form.html" class="travel-nav-item">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Insurance</span>
+    </a>
+
+    <div class="travel-more">
+      <button class="travel-nav-item more-btn" id="moreBtn">
+        <span>More</span>
+        <i class="fa-solid fa-caret-down"></i>
+      </button>
+
+      <div class="more-dropdown" id="moreDropdown">
+        <a href="./general_enquiry_form.html">Bus Booking</a>
+        <a href="./general_enquiry_form.html">Car Rental</a>
+        <a href="./general_enquiry_form.html">Forex</a>
+        <a href="./general_enquiry_form.html">Travel Packages</a>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- <script src="travel-navbar.js"></script> -->
+
+</header>
+<!-- Navbar intentionally omitted so you can add your own above .hero -->
+<main class="hero">
+<div class="wrap">
+<form class="form-card" id="cruiseForm">
+  <div class="form-heading">
+    <span class="ship-icon"><svg viewBox="0 0 48 42"><path d="M8 16h31l-3 14H13L8 16Z"/><path d="M17 16V7h14v9M21 7V3h7v4M5 34c4 4 8 4 12 0 4 4 8 4 12 0 4 4 8 4 12 0"/><path d="M16 21h4m4 0h4m4 0h4"/></svg></span>
+    <span>Cruise Booking Inquiry</span>
+  </div>
+  <div class="fields">
+    <div class="field">
+      <span class="field-icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.7L7.6 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 1.7-.6l2.8.4a2 2 0 0 1 1.6 1.9Z"/></svg></span>
+      <div class="control"><label for="name">Contact Name <span class="required">*</span></label><input id="name" name="name" placeholder="Enter contact name" autocomplete="name" required></div>
+    </div>
+    <div class="field">
+      <span class="field-icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></span>
+      <div class="control"><label for="phone">Mobile Number <span class="required">*</span></label><input id="phone" name="phone" type="tel" placeholder="Enter mobile number" autocomplete="tel" pattern="[+0-9 ()-]{8,18}" required></div>
+    </div>
+    <div class="field">
+      <span class="field-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+      <div class="control"><label for="email">Email ID <span class="required">*</span></label><input id="email" name="email" type="email" placeholder="Enter email address" autocomplete="email" required></div>
+    </div>
+    <div class="field">
+      <span class="field-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></span>
+      <div class="control"><label for="date">Preferred Travel Date</label><input id="date" name="date" type="date"></div>
+    </div>
+    <div class="field">
+      <span class="field-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+      <div class="control"><label for="passengers">No. of Passengers</label><select id="passengers" name="passengers"><option value="">Select passengers</option><option>1 Passenger</option><option>2 Passengers</option><option>3 Passengers</option><option>4 Passengers</option><option>5 Passengers</option><option>6 Passengers</option><option>7–10 Passengers</option><option>More than 10</option></select></div>
+    </div>
+    <div class="field">
+      <span class="field-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+      <div class="control"><label for="route">Destination / Route <small>(Optional)</small></label><input id="route" name="route" placeholder="e.g. Mediterranean, Caribbean"></div>
+    </div>
+    <div class="field full">
+      <span class="field-icon"><svg viewBox="0 0 24 24"><path d="M3 8h18l-2 10H5L3 8ZM6 8l2-5h8l2 5M8 12h.01M12 12h.01M16 12h.01M2 21h20"/></svg></span>
+      <div class="control"><label for="cruiseLine">Major Cruise Liners <span class="required">*</span></label><input id="cruiseLine" name="cruiseLine" list="cruiseLines" placeholder="Select / search cruise line..." required><datalist id="cruiseLines"><option value="Royal Caribbean"><option value="MSC Cruises"><option value="Norwegian Cruise Line"><option value="Celebrity Cruises"><option value="Princess Cruises"><option value="Viking"><option value="Virgin Voyages"><option value="Costa Cruises"><option value="Carnival Cruise Line"><option value="Cunard"><option value="Silversea"><option value="AIDA Cruises"><option value="Cordelia Cruises"><option value="Any / Not sure"></datalist></div>
+    </div>
+    <div class="field full note">
+      <span class="field-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 11h8M8 15h5"/></svg></span>
+      <div class="control"><label for="requirements">Additional Requirements <small>(Optional)</small></label><textarea id="requirements" name="requirements" placeholder="Any special requests, cabin preferences, budget, etc."></textarea></div>
+    </div>
+  </div>
+  <div class="form-bottom">
+    <div class="secure"><span class="shield">✓</span><span>Your information is safe with us</span></div>
+    <button class="submit" type="submit">Submit Inquiry <span>›</span></button>
+  </div>
+  <div class="error" id="formError" role="alert"></div>
+</form>
+
+<section class="brand-area" aria-label="Cruise line partners">
+  <h2 class="brand-title">Book with the world's leading cruise lines</h2>
+  <div class="brand-window"><div class="brand-track">
+    <div class="brand">ROYAL<br>CARIBBEAN</div><div class="brand">SILVERSEA</div><div class="brand">PRINCESS<small>CRUISES</small></div><div class="brand">VIKING</div><div class="brand">VIRGIN<small>VOYAGES</small></div><div class="brand">CORDELIA<small>CRUISES</small></div><div class="brand">AIDA<small>CRUISES</small></div><div class="brand">Carnival</div><div class="brand">Costa</div><div class="brand">CUNARD</div><div class="brand">Celebrity<small>CRUISES</small></div>
+    <div class="brand">ROYAL<br>CARIBBEAN</div><div class="brand">SILVERSEA</div><div class="brand">PRINCESS<small>CRUISES</small></div><div class="brand">VIKING</div><div class="brand">VIRGIN<small>VOYAGES</small></div><div class="brand">CORDELIA<small>CRUISES</small></div><div class="brand">AIDA<small>CRUISES</small></div><div class="brand">Carnival</div><div class="brand">Costa</div><div class="brand">CUNARD</div><div class="brand">Celebrity<small>CRUISES</small></div>
+  </div></div>
+</section>
+</div>
+</main>
+<a class="whatsapp" href="https://wa.me/918929405528" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+<svg viewBox="0 0 32 32"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.2 15.2 0 1 0 16 .8Zm0 27.5c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.4 12.4 0 1 1 16 28.3Zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.8-2-1.1-2.7-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5Z"/></svg>
+</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', function () {
+      const isOpen = navLinks.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    });
+    navLinks.querySelectorAll('.nav-item > a').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (window.matchMedia('(max-width: 700px)').matches) {
+          const parent = link.closest('.nav-item');
+          if (parent && parent.querySelector('.dropdown')) {
+            event.preventDefault();
+            parent.classList.toggle('open');
+          }
+        }
+      });
+    });
+    document.addEventListener('click', function (event) {
+      if (window.matchMedia('(max-width: 700px)').matches &&
+          !event.target.closest('#navLinks') &&
+          !event.target.closest('#menuToggle')) {
+        navLinks.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+      }
+    });
+  }
+
+  const moreBtn = document.getElementById('moreBtn');
+  const moreDropdown = document.getElementById('moreDropdown');
+  if (moreBtn && moreDropdown) {
+    moreBtn.addEventListener('click', function (event) {
+      event.preventDefault();
+      const isOpen = moreDropdown.classList.toggle('show');
+      moreBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', function (event) {
+      if (!event.target.closest('.travel-more')) {
+        moreDropdown.classList.remove('show');
+        moreBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+});
+</script>
+
+<script>
+const dateField=document.getElementById('date');
+const now=new Date(), localNow=new Date(now.getTime()-now.getTimezoneOffset()*60000);
+dateField.min=localNow.toISOString().slice(0,10);
+document.getElementById('cruiseForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const form=this, error=document.getElementById('formError');
+  error.style.display='none';
+  if(!form.reportValidity())return;
+  const value=id=>document.getElementById(id).value.trim();
+  const message=[
+    'Hello! I would like to make a cruise booking inquiry.',
+    'Contact name: '+value('name'),
+    'Mobile number: '+value('phone'),
+    'Email: '+value('email'),
+    'Preferred travel date: '+(value('date')||'Not specified'),
+    'Passengers: '+(value('passengers')||'Not specified'),
+    'Destination / route: '+(value('route')||'Not specified'),
+    'Cruise line: '+value('cruiseLine'),
+    'Additional requirements: '+(value('requirements')||'None')
+  ].join('\n');
+  const whatsapp='https://wa.me/918929405528?text='+encodeURIComponent(message);
+  window.open(whatsapp,'_blank','noopener');
+});
+</script>
+ <script src="script.js" defer></script>
+</body>
+</html>

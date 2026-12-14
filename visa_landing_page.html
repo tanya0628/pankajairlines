@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b4f9c">
+  <title>Visa Assistance | Pankaj Airlines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #1264c8;
+      --blue-dark: #084b9c;
+      --navy: #102b49;
+      --ink: #18324e;
+      --muted: #667b91;
+      --pale: #eef6ff;
+      --line: #dce7f2;
+      --white: #fff;
+      --green: #20bd68;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f5f8fc;
+      font-family: "DM Sans", Arial, sans-serif;
+    }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+
+    
+
+    .visa-hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 42px 5.5vw 54px;
+      background:
+        radial-gradient(circle at 88% 10%, rgba(18,100,200,.13), transparent 25%),
+        radial-gradient(circle at 5% 85%, rgba(31,145,220,.10), transparent 25%),
+        linear-gradient(135deg, #fff 0%, #f4f9ff 58%, #eaf4ff 100%);
+    }
+    .visa-hero::before, .visa-hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 1px solid rgba(18,100,200,.10);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .visa-hero::before { width: 440px; height: 440px; top: -245px; right: -145px; }
+    .visa-hero::after { width: 330px; height: 330px; bottom: -220px; left: -190px; }
+
+    .hero-wrap { width: min(1180px, 100%); margin: 0 auto; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(360px, .98fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+    .hero-copy { padding: 12px 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      border: 1px solid #d5e8ff;
+      border-radius: 30px;
+      color: var(--blue-dark);
+      background: #eaf4ff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #1c83df; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero-copy h1 {
+      max-width: 590px;
+      margin: 22px 0 16px;
+      color: var(--navy);
+      font-family: Manrope, sans-serif;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.08;
+      letter-spacing: -2.4px;
+    }
+    .hero-copy h1 span { color: var(--blue); }
+    .hero-description {
+      max-width: 520px;
+      margin-bottom: 25px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .hero-points { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 0 0 28px; padding: 0; list-style: none; }
+    .hero-points li { display: flex; align-items: center; gap: 8px; color: #36516d; font-size: 13px; font-weight: 700; }
+    .check {
+      display: grid; place-items: center; width: 21px; height: 21px;
+      border-radius: 50%; color: #fff; background: var(--blue); font-size: 12px;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 49px; padding: 0 22px; border-radius: 9px;
+      color: #fff; background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      text-decoration: none; font-size: 14px; font-weight: 800;
+      box-shadow: 0 10px 22px rgba(18,100,200,.2);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 13px 26px rgba(18,100,200,.27); }
+
+    .form-card {
+      padding: clamp(22px, 3vw, 32px);
+      border: 1px solid #e0eaf5;
+      border-radius: 20px;
+      background: rgba(255,255,255,.97);
+      box-shadow: 0 22px 65px rgba(21,65,111,.13);
+    }
+    .form-heading { margin-bottom: 23px; }
+    .form-heading small {
+      display: block; margin-bottom: 8px; color: var(--blue);
+      font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .form-heading h2 { margin: 0 0 7px; color: var(--navy); font: 800 25px/1.2 Manrope, sans-serif; letter-spacing: -.6px; }
+    .form-heading p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px 13px; }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      display: block; margin-bottom: 7px; color: #405873;
+      font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+    }
+    input, select {
+      width: 100%; min-width: 0; height: 46px; padding: 0 12px;
+      border: 1px solid #cddbea; border-radius: 8px; outline: none;
+      color: #243c58; background: #fff; font-size: 13px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(18,100,200,.11); }
+    .counter {
+      display: grid; grid-template-columns: 42px minmax(0,1fr) 42px;
+      height: 46px; overflow: hidden; border: 1px solid #cddbea; border-radius: 8px;
+    }
+    .counter button { border: 0; color: var(--blue); background: #eff6ff; font-size: 21px; cursor: pointer; }
+    .counter button:hover { background: #dfedff; }
+    .counter output { display: grid; place-items: center; color: var(--ink); font-size: 14px; font-weight: 800; }
+    .submit-btn {
+      width: 100%; min-height: 49px; margin-top: 22px; border: 0; border-radius: 9px;
+      color: #fff; background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+      font-size: 14px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(18,100,200,.2); transition: transform .2s;
+    }
+    .submit-btn:hover { transform: translateY(-2px); }
+    .form-note { margin: 11px 0 0; color: var(--muted); text-align: center; font-size: 11px; line-height: 1.5; }
+    .form-error { display: none; margin: 12px 0 0; color: #c0392b; font-size: 12px; }
+
+    .benefits { padding: 62px 5.5vw 68px; background: #fff; }
+    .section-wrap { width: min(1180px, 100%); margin: 0 auto; }
+    .section-heading { max-width: 650px; margin: 0 auto 34px; text-align: center; }
+    .section-heading span { color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .section-heading h2 { margin: 10px 0 10px; color: var(--navy); font: 800 clamp(26px,3vw,36px)/1.2 Manrope,sans-serif; letter-spacing: -1px; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+    .benefit-card {
+      padding: 23px 19px; border: 1px solid #e3edf7; border-radius: 14px;
+      background: #fbfdff; transition: transform .2s, box-shadow .2s;
+    }
+    .benefit-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(22,65,112,.08); }
+    .benefit-icon {
+      display: grid; place-items: center; width: 45px; height: 45px; margin-bottom: 16px;
+      border-radius: 12px; color: var(--blue); background: #eaf4ff; font-size: 21px;
+    }
+    .benefit-card h3 { margin-bottom: 7px; color: var(--navy); font: 800 15px Manrope,sans-serif; }
+    .benefit-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+
+    .steps { padding: 62px 5.5vw; background: #f1f7fd; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+    .step-card { display: flex; gap: 14px; padding: 22px; border: 1px solid #e0eaf5; border-radius: 13px; background: #fff; }
+    .step-number { flex: 0 0 37px; display: grid; place-items: center; width: 37px; height: 37px; border-radius: 50%; color: #fff; background: var(--blue); font-weight: 800; }
+    .step-card h3 { margin: 2px 0 6px; color: var(--navy); font: 800 14px Manrope,sans-serif; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+    .bottom-cta { padding: 42px 5.5vw; background: var(--navy); color: #fff; text-align: center; }
+    .bottom-cta h2 { margin: 0 0 9px; font: 800 clamp(23px,3vw,32px) Manrope,sans-serif; }
+    .bottom-cta p { margin: 0 0 20px; color: #c7d7e8; font-size: 14px; }
+    .bottom-cta .hero-cta { color: var(--blue-dark); background: #fff; box-shadow: none; }
+
+    .whatsapp-float {
+      position: fixed; right: 22px; bottom: 22px; z-index: 20;
+      display: grid; place-items: center; width: 56px; height: 56px;
+      border-radius: 50%; color: #fff; background: var(--green);
+      box-shadow: 0 8px 24px rgba(0,0,0,.2); text-decoration: none;
+      font-size: 25px; transition: transform .2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.08); }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: minmax(0,1fr); max-width: 690px; margin: 0 auto; gap: 32px; }
+      .hero-copy { text-align: center; }
+      .hero-copy h1, .hero-description { margin-left: auto; margin-right: auto; }
+      .hero-points { justify-content: center; }
+      .benefit-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .navbar-space { height: 88px; }
+      .visa-hero { padding: 27px 16px 38px; }
+      .hero-grid { gap: 25px; }
+      .hero-copy { padding: 0; }
+      .hero-copy h1 { margin: 17px 0 12px; font-size: clamp(34px, 9vw, 45px); letter-spacing: -1.5px; }
+      .hero-description { margin-bottom: 18px; font-size: 14px; line-height: 1.65; }
+      .hero-points { gap: 10px 14px; margin-bottom: 21px; }
+      .hero-points li { font-size: 11px; }
+      .hero-cta { width: 100%; }
+      .form-card { padding: 21px 17px; border-radius: 15px; }
+      .form-heading h2 { font-size: 23px; }
+      .form-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+      .field.full { grid-column: auto; }
+      .benefits, .steps { padding: 46px 16px; }
+      .section-heading { margin-bottom: 25px; }
+      .section-heading p { font-size: 13px; }
+      .benefit-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+      .benefit-card { display: grid; grid-template-columns: 43px minmax(0,1fr); column-gap: 13px; padding: 17px; }
+      .benefit-icon { grid-row: span 2; width: 43px; height: 43px; margin: 0; }
+      .benefit-card h3 { align-self: end; margin: 0 0 4px; }
+      .benefit-card p { align-self: start; }
+      .step-card { padding: 17px; }
+      .bottom-cta { padding: 38px 18px; }
+      .whatsapp-float { right: 14px; bottom: 14px; width: 50px; height: 50px; }
+    }
+    @media (max-width: 360px) {
+      .navbar-space { height: 78px; }
+      .visa-hero { padding-left: 12px; padding-right: 12px; }
+      .form-card { padding: 19px 14px; }
+      .eyebrow { font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container navbar">
+
+    <a href="#home" class="logo" aria-label="VSR Group home">
+       <img src="logo.png" alt="Pankaj Airlines Logo" class="logo-img">
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+
+      <div class="nav-item">
+        <a href="#about">About <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="#about">Our Company</a>
+          <a href="#why-us">Why Choose Us</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+      </div>
+
+      <a href="#aircraft">Our Aircrafts</a>
+
+      <div class="nav-item">
+        <a href="#services">Services <i class="fa-solid fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="#services">Private Charter</a>
+          <a href="#services">Aircraft Management</a>
+          <a href="#services">Corporate Travel</a>
+          <a href="#services">Luxury Travel</a>
+        </div>
+      </div>
+
+      <a href="#careers">Career</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#contact" class="btn btn-orange">
+        <i class="fa-regular fa-credit-card"></i> PAY NOW
+      </a>
+      <a href="#contact" class="btn btn-blue">ENQUIRE NOW</a>
+    </div>
+
+  </div>
+
+  <hr>
+<!-- Travel Secondary Navbar -->
+<nav class="travel-navbar">
+  <div class="travel-nav-container">
+
+   <a href="./pankaj-airlines-flight-enquiry.html" class="travel-nav-item active">
+    <i class="fa-solid fa-plane"></i>
+    <span>Flights</span>
+</a>
+    <a href="./pankaj-airlines-hotel-enquiry (1).html" class="travel-nav-item">
+      <i class="fa-solid fa-bed"></i>
+      <span>Hotels</span>
+    </a>
+
+    <a href="./pankaj-airlines-rail-enquiry.html" class="travel-nav-item">
+      <i class="fa-solid fa-train"></i>
+      <span>Rail</span>
+    </a>
+
+    <a href="./visa_landing_page.html" class="travel-nav-item visa-item">
+      <span class="new-badge">New</span>
+      <i class="fa-solid fa-passport"></i>
+      <span>E-Visa</span>
+    </a>
+
+    <a href="./holiday_travel_landing_page.html" class="travel-nav-item">
+      <i class="fa-solid fa-umbrella-beach"></i>
+      <span>Holidays</span>
+    </a>
+
+    <a href="./cruise.html" class="travel-nav-item">
+      <i class="fa-solid fa-ship"></i>
+      <span>Cruise</span>
+    </a>
+
+    <a href="./general_enquiry_form.html" class="travel-nav-item">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span>Insurance</span>
+    </a>
+
+    <div class="travel-more">
+      <button class="travel-nav-item more-btn" id="moreBtn">
+        <span>More</span>
+        <i class="fa-solid fa-caret-down"></i>
+      </button>
+
+      <div class="more-dropdown" id="moreDropdown">
+        <a href="./general_enquiry_form.html">Bus Booking</a>
+        <a href="./general_enquiry_form.html">Car Rental</a>
+        <a href="./general_enquiry_form.html">Forex</a>
+        <a href="./general_enquiry_form.html">Travel Packages</a>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- <script src="travel-navbar.js"></script> -->
+
+</header>
+  <!-- NAVBAR SPACE: Add your own navbar above this section.
+       If your navbar is fixed, adjust .navbar-space height in CSS. -->
+  <div class="navbar-space" aria-hidden="true"></div>
+
+  <main>
+    <section class="visa-hero" id="visa-home">
+      <div class="hero-wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Travel beyond boundaries</div>
+          <h1>Your journey starts with the right <span>Visa.</span></h1>
+          <p class="hero-description">
+            Planning an international trip? Tell us where you want to go. Our team will guide you through the visa enquiry process with clear information and personal assistance.
+          </p>
+          <ul class="hero-points">
+            <li><span class="check">✓</span> Personal guidance</li>
+            <li><span class="check">✓</span> Simple enquiry process</li>
+            <li><span class="check">✓</span> WhatsApp assistance</li>
+          </ul>
+          <a class="hero-cta" href="#visa-enquiry">Start Visa Enquiry <span aria-hidden="true">→</span></a>
+        </div>
+
+        <form class="form-card" id="visaForm">
+          <div class="form-heading">
+            <small>Visa enquiry form</small>
+            <h2>Where would you like to go?</h2>
+            <p>Share a few details and our team will connect with you on WhatsApp.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="country">Destination country</label>
+              <select id="country" required>
+                <option value="">Select country</option>
+                <option>United Arab Emirates</option><option>Thailand</option>
+                <option>Singapore</option><option>Malaysia</option>
+                <option>Vietnam</option><option>Turkey</option>
+                <option>United Kingdom</option><option>United States</option>
+                <option>Australia</option><option>Indonesia</option>
+                <option>Sri Lanka</option><option>Kenya</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="nationality">Your nationality</label>
+              <select id="nationality" required>
+                <option value="">Select nationality</option>
+                <option>Indian</option><option>American</option>
+                <option>British</option><option>Canadian</option>
+                <option>Australian</option><option>Emirati</option>
+                <option>German</option><option>French</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="visaType">Visa category</label>
+              <select id="visaType" required>
+                <option value="">Select visa category</option>
+                <option>Tourist Visa</option><option>Business Visa</option>
+                <option>Transit Visa</option><option>Student Visa</option>
+                <option>Medical Visa</option><option>Work Visa</option>
+                <option>Not sure / Need guidance</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="travelDate">Travel date</label>
+              <input type="date" id="travelDate" required>
+            </div>
+            <div class="field">
+              <label for="returnDate">Return date</label>
+              <input type="date" id="returnDate" required>
+            </div>
+            <div class="field">
+              <label>Adults (18+ years)</label>
+              <div class="counter">
+                <button type="button" data-target="adults" data-step="-1" aria-label="Decrease adults">−</button>
+                <output id="adults" aria-live="polite">1</output>
+                <button type="button" data-target="adults" data-step="1" aria-label="Increase adults">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Children (0–17 years)</label>
+              <div class="counter">
+                <button type="button" data-target="children" data-step="-1" aria-label="Decrease children">−</button>
+                <output id="children" aria-live="polite">0</output>
+                <button type="button" data-target="children" data-step="1" aria-label="Increase children">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="submit-btn" type="submit">Continue on WhatsApp&nbsp; →</button>
+          <p class="form-note">No payment is required to send an enquiry.</p>
+          <p class="form-error" id="formError" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <span>Why choose our assistance</span>
+          <h2>Visa guidance, made simpler</h2>
+          <p>Get help understanding the enquiry process, the visa category and the next steps for your travel plans.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon">◎</div>
+            <h3>Personal Assistance</h3>
+            <p>Speak with our team and get guidance based on your destination and travel purpose.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">✈</div>
+            <h3>Multiple Destinations</h3>
+            <p>Enquire about visa options for a range of popular international destinations.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">▤</div>
+            <h3>Clear Next Steps</h3>
+            <p>Understand the information and steps you may need before proceeding with an application.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon">◷</div>
+            <h3>WhatsApp Support</h3>
+            <p>Send your enquiry directly to our team and continue the conversation with ease.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <span>How it works</span>
+          <h2>Three simple steps</h2>
+          <p>Start with your travel details. Our team will help you understand what comes next.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">1</span>
+            <div><h3>Share your details</h3><p>Complete the visa enquiry form with your destination, travel dates and passenger details.</p></div>
+          </article>
+          <article class="step-card">
+            <span class="step-number">2</span>
+            <div><h3>Connect with our team</h3><p>Your enquiry opens in WhatsApp so you can send it to our team for assistance.</p></div>
+          </article>
+          <article class="step-card">
+            <span class="step-number">3</span>
+            <div><h3>Discuss the next steps</h3><p>Our team can guide you on the relevant information and process for your enquiry.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-cta">
+      <div class="section-wrap">
+        <h2>Ready to plan your international trip?</h2>
+        <p>Send us your visa enquiry and let’s discuss your travel requirements.</p>
+        <a class="hero-cta" href="#visa-enquiry" onclick="document.getElementById('country').focus()">Enquire Now&nbsp; →</a>
+      </div>
+    </section>
+  </main>
+
+  <a class="whatsapp-float" href="https://wa.me/918929405528" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">✆</a>
+
+  <script>
+    const passengerCounts = { adults: 1, children: 0 };
+
+    document.querySelectorAll(".counter button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.target;
+        const step = Number(button.dataset.step);
+        const minimum = key === "adults" ? 1 : 0;
+        passengerCounts[key] = Math.max(minimum, Math.min(20, passengerCounts[key] + step));
+        document.getElementById(key).textContent = passengerCounts[key];
+      });
+    });
+
+    const travelInput = document.getElementById("travelDate");
+    const returnInput = document.getElementById("returnDate");
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    travelInput.min = localToday;
+    returnInput.min = localToday;
+
+    travelInput.addEventListener("change", () => {
+      returnInput.min = travelInput.value || localToday;
+      if (returnInput.value && returnInput.value < travelInput.value) {
+        returnInput.value = travelInput.value;
+      }
+    });
+
+    document.getElementById("visaForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const error = document.getElementById("formError");
+      error.style.display = "none";
+
+      const country = document.getElementById("country").value;
+      const nationality = document.getElementById("nationality").value;
+      const visaType = document.getElementById("visaType").value;
+      const travelDate = travelInput.value;
+      const returnDate = returnInput.value;
+
+      if (!country || !nationality || !visaType || !travelDate || !returnDate) {
+        error.textContent = "Please complete all fields before continuing.";
+        error.style.display = "block";
+        return;
+      }
+      if (returnDate < travelDate) {
+        error.textContent = "Return date must be the same as or later than your travel date.";
+        error.style.display = "block";
+        return;
+      }
+
+      const message = [
+        "Hello Pankaj Airlines! I would like to enquire about a visa.",
+        "",
+        `Destination country: ${country}`,
+        `Nationality: ${nationality}`,
+        `Visa category: ${visaType}`,
+        `Travel date: ${travelDate}`,
+        `Return date: ${returnDate}`,
+        `Adults: ${passengerCounts.adults}`,
+        `Children: ${passengerCounts.children}`
+      ].join("\n");
+
+      const whatsappUrl = "https://wa.me/918929405528?text=" + encodeURIComponent(message);
+      window.open(whatsappUrl, "_blank", "noopener");
+    });
+  </script>
+  <script type="module" src="script.js" defer></script>
+</body>
+</html>
